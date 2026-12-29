@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Tempahan Nametag KPTMKB</title>
+    
+    <!-- Muat turun Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Muat turun Fon Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind untuk Fon dan Animasi Tersuai -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Gaya Tersuai Dioptimumkan (GPU-Accelerated) untuk Prestasi Lancar Tanpa Lag -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animasi bar kemajuan menggunakan transform scaleX (GPU-accelerated, tiada layout reflow) */
+        @keyframes progressFill {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+
+        .animate-progress {
+            transform-origin: left center;
+            will-change: transform;
+            animation: progressFill 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animasi teks masuk untuk skrin pembukaan */
+        @keyframes slideUpFade {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .intro-item {
+            opacity: 0;
+            will-change: transform, opacity;
+            animation: slideUpFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Animasi kemunculan berperingkat untuk kandungan utama */
+        .stagger-item {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+            will-change: transform, opacity;
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .main-visible .stagger-item {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .main-visible .stagger-1 { transition-delay: 0.04s; }
+        .main-visible .stagger-2 { transition-delay: 0.10s; }
+        .main-visible .stagger-3 { transition-delay: 0.16s; }
+        .main-visible .stagger-4 { transition-delay: 0.22s; }
+        .main-visible .stagger-5 { transition-delay: 0.28s; }
+
+        /* Kesan kaca moden ringan (tidak membebankan GPU mudah alih) */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Kesan cahaya lembut pada kad butang menggunakan transform (sangat lancar) */
+        .action-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.07),
+                transparent
+            );
+            transition: transform 0.5s ease;
+            pointer-events: none;
+        }
+
+        .action-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Cahaya latar belakang statik menggunakan radial-gradient (ringan & sifar lag) */
+        .ambient-bg {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.20) 0%, transparent 45%),
+                radial-gradient(circle at 85% 35%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(79, 70, 229, 0.20) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center relative selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Latar Belakang Moden Ringan (Tiada Blur Berat untuk Prestasi Maksimum) -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none ambient-bg">
+        <!-- Corak Grid Halus -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808010_1px,transparent_1px),linear-gradient(to_bottom,#80808010_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SKRIN ANIMASI PEMBUKAAN (WELCOME SPLASH SCREEN)           -->
+    <!-- ========================================================= -->
+    <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 px-6 text-center transition-opacity duration-500 ease-out" style="will-change: opacity;">
+        <div class="max-w-md w-full flex flex-col items-center">
+            
+            <!-- Ikon Nametag Bercahaya -->
+            <div class="intro-item mb-6 relative" style="animation-delay: 0.08s;">
+                <div class="absolute -inset-2 rounded-3xl bg-cyan-500/20 blur-md"></div>
+                <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 via-cyan-500 to-indigo-600 p-[2px] shadow-xl">
+                    <div class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center">
+                        <!-- Ikon Lencana / Nametag SVG -->
+                        <svg class="w-10 h-10 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teks Selamat Datang -->
+            <p class="intro-item text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400 mb-2" style="animation-delay: 0.22s;">
+                Selamat Datang Ke
+            </p>
+            
+            <h1 class="intro-item text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-blue-300 leading-tight mb-6" style="animation-delay: 0.36s;">
+                Tempahan Nametag<br>KPTMKB
+            </h1>
+
+            <!-- Bar Kemajuan (Progress Bar) -->
+            <div class="intro-item w-48 sm:w-56 h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4" style="animation-delay: 0.48s;">
+                <div id="intro-progress" class="w-full h-full bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 rounded-full animate-progress"></div>
+            </div>
+
+            <p class="intro-item text-xs text-slate-400" style="animation-delay: 0.6s;">
+                Menyediakan pautan pantas...
+            </p>
+
+            <!-- Butang Langkau Halus (Pilihan Pengguna) -->
+            <button id="skip-intro-btn" type="button" class="intro-item mt-8 text-xs text-slate-500 hover:text-slate-200 transition-colors underline underline-offset-4 cursor-pointer px-3 py-2 rounded-lg" style="animation-delay: 0.8s;">
+                Langkau animasi
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- KANDUNGAN UTAMA PORTAL (3 BUTANG UTAMA + BANTUAN)         -->
+    <!-- ========================================================= -->
+    <main id="main-content" class="w-full max-w-lg px-4 py-8 sm:py-12 mx-auto hidden">
+        
+        <!-- Kad Utama Glassmorphism -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            
+            <!-- Garis Aksen Atas -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500"></div>
+
+            <!-- Bahagian Header -->
+            <header class="text-center mb-8 stagger-item stagger-1">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-medium mb-4">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    <span>Selamat Datang</span>
+                </div>
+                
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+                    Tempahan Nametag
+                </h2>
+                <p class="text-sm text-slate-400 max-w-xs mx-auto leading-relaxed">
+                    Pilih perkhidmatan di bawah untuk membuat pembelian, semakan status atau tuntutan nametag anda.
+                </p>
+            </header>
+
+            <!-- Senarai 3 Butang Utama -->
+            <nav aria-label="Menu Utama Nametag" class="space-y-4">
+
+                <!-- BUTANG 1: Pembelian Nametag -->
+                <a href="https://sites.google.com/view/shahrul-studios/pembelian-nametag-kptmkb"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="stagger-item stagger-2 action-btn group flex items-center gap-4 w-full p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/70 hover:border-cyan-400/60 shadow-lg hover:shadow-cyan-500/15">
+                    
+                    <!-- Ikon -->
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                    </div>
+                    
+                    <!-- Teks -->
+                    <div class="flex-1 min-w-0 text-left">
+                        <h3 class="text-base font-semibold text-white group-hover:text-cyan-300 transition-colors truncate">
+                            Pembelian Nametag
+                        </h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">
+                            Buat tempahan baharu nametag KPTMKB
+                        </p>
+                    </div>
+
+                    <!-- Anak Panah -->
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-cyan-500/20 flex items-center justify-center text-slate-400 group-hover:text-cyan-300 transition-all duration-300 group-hover:translate-x-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- BUTANG 2: Semakan Tempahan Nametag -->
+                <a href="https://shahrulaqil06-stack.github.io/semakan-tempahan-nametag/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="stagger-item stagger-3 action-btn group flex items-center gap-4 w-full p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/70 hover:border-indigo-400/60 shadow-lg hover:shadow-indigo-500/15">
+                    
+                    <!-- Ikon -->
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                    
+                    <!-- Teks -->
+                    <div class="flex-1 min-w-0 text-left">
+                        <h3 class="text-base font-semibold text-white group-hover:text-indigo-300 transition-colors truncate">
+                            Semakan Tempahan Nametag
+                        </h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">
+                            Semak status & perkembangan tempahan anda
+                        </p>
+                    </div>
+
+                    <!-- Anak Panah -->
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-indigo-500/20 flex items-center justify-center text-slate-400 group-hover:text-indigo-300 transition-all duration-300 group-hover:translate-x-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- BUTANG 3: Claim Nametag Lelong -->
+                <a href="https://shahrulaqil06-stack.github.io/claim-nametag/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="stagger-item stagger-4 action-btn group flex items-center gap-4 w-full p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/70 hover:border-amber-400/60 shadow-lg hover:shadow-amber-500/15">
+                    
+                    <!-- Ikon -->
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                        </svg>
+                    </div>
+                    
+                    <!-- Teks -->
+                    <div class="flex-1 min-w-0 text-left">
+                        <h3 class="text-base font-semibold text-white group-hover:text-amber-300 transition-colors truncate">
+                            Claim Nametag Lelong
+                        </h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">
+                            Tuntut atau dapatkan nametag stok lelong
+                        </p>
+                    </div>
+
+                    <!-- Anak Panah -->
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-500/20 flex items-center justify-center text-slate-400 group-hover:text-amber-300 transition-all duration-300 group-hover:translate-x-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </a>
+
+            </nav>
+
+            <!-- Pemisah Halus -->
+            <div class="stagger-item stagger-5 my-6 flex items-center gap-3">
+                <div class="h-px flex-1 bg-slate-800"></div>
+                <span class="text-[11px] uppercase tracking-widest text-slate-500 font-medium">Sokongan</span>
+                <div class="h-px flex-1 bg-slate-800"></div>
+            </div>
+
+            <!-- BUTANG BANTUAN WHATSAPP -->
+            <div class="stagger-item stagger-5">
+                <a href="https://wa.me/60103826481?text=BantuanNametag"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="action-btn group flex items-center justify-center gap-3 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 border border-emerald-400/30">
+                    
+                    <!-- Ikon WhatsApp SVG -->
+                    <svg class="w-5 h-5 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.984-9.969-9.984zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.016.547-.094.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.625.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                    </svg>
+                    <span>Perlukan Bantuan? Hubungi WhatsApp</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer Ringkas -->
+        <footer class="mt-6 text-center stagger-item stagger-5 flex flex-col sm:flex-row items-center justify-between gap-2 px-2 text-xs text-slate-500">
+            <p>&copy; <span id="current-year"></span> Nametag KPTMKB. Hak Cipta Terpelihara.</p>
+            <button id="replay-intro-btn" type="button" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer py-1 px-2 rounded-lg">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Main Semula Intro</span>
+            </button>
+        </footer>
+
+    </main>
+
+    <!-- Skrip Kawalan Animasi & Interaktiviti -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const mainContent = document.getElementById('main-content');
+            const skipBtn = document.getElementById('skip-intro-btn');
+            const replayBtn = document.getElementById('replay-intro-btn');
+            const progressBar = document.getElementById('intro-progress');
+            const yearSpan = document.getElementById('current-year');
+
+            // Tetapkan tahun semasa secara automatik
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            let introTimer = null;
+            let isTransitioning = false;
+
+            /**
+             * Fungsi untuk menamatkan skrin selamat datang
+             * dan memaparkan 3 butang utama dengan animasi berperingkat.
+             */
+            function showMainPortal() {
+                if (isTransitioning) return;
+                isTransitioning = true;
+
+                // Hentikan pemasa jika ditekan "Langkau"
+                if (introTimer) {
+                    clearTimeout(introTimer);
+                    introTimer = null;
+                }
+
+                // Animasi pudar keluar skrin pembukaan (ringan & lancar)
+                welcomeScreen.classList.add('opacity-0', 'pointer-events-none');
+
+                // Paparkan kandungan utama
+                mainContent.classList.remove('hidden');
+
+                // Beri sedikit ruang bingkai supaya transisi CSS berjalan lancar
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        mainContent.classList.add('main-visible');
+                    });
+                });
+
+                // Sembunyikan sepenuhnya elemen intro selepas transisi selesai
+                setTimeout(() => {
+                    welcomeScreen.classList.add('hidden');
+                    isTransitioning = false;
+                }, 520);
+            }
+
+            /**
+             * Fungsi untuk memulakan animasi pembukaan (juga digunakan untuk "Main Semula Intro")
+             */
+            function startIntroSequence() {
+                try {
+                    isTransitioning = false;
+                    if (introTimer) clearTimeout(introTimer);
+
+                    // Sembunyikan portal utama
+                    mainContent.classList.remove('main-visible');
+                    mainContent.classList.add('hidden');
+
+                    // Tetapkan semula bar kemajuan
+                    progressBar.classList.remove('animate-progress');
+                    void progressBar.offsetWidth; // Trigger reflow untuk mula semula animasi
+                    progressBar.classList.add('animate-progress');
+
+                    // Paparkan semula skrin pembukaan
+                    welcomeScreen.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+
+                    // Selepas 2.7 saat, beralih secara automatik ke 3 butang utama
+                    introTimer = setTimeout(() => {
+                        showMainPortal();
+                    }, 2700);
+                } catch (error) {
+                    // Sekiranya berlaku ralat, terus paparkan portal utama
+                    console.error('Ralat animasi pembukaan:', error);
+                    welcomeScreen.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    mainContent.classList.add('main-visible');
+                }
+            }
+
+            // Acara klik untuk butang Langkau & Main Semula
+            skipBtn.addEventListener('click', showMainPortal);
+            replayBtn.addEventListener('click', startIntroSequence);
+
+            // Mulakan animasi selamat datang sebaik sahaja halaman dimuatkan
+            startIntroSequence();
+        });
+    </script>
+</body>
+</html>
