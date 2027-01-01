@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padan &amp; Klaim Nametag | SHAHRUL STUDIOS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: light;A
+      --ss-blue-dark: #005aa3;
+      --ss-blue-main: #0067b8;
+      --ss-blue-bright: #00a0fa;
+      --ss-ice: #f3f8ff;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f8fc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Clean corporate ambient background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 160, 250, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(0, 103, 184, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(0, 160, 250, 0.10), transparent 48%),
+        #f4f8fc;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: floatOrb 20s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #bae6fd;
+      top: -100px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: #bfdbfe;
+      top: 20%;
+      right: -130px;
+      animation-delay: -7s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.06); }
+    }
+
+    /* Crisp corporate frosted glossy glass */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(0, 103, 184, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 72, 130, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 103, 184, 0.12);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 160, 250, 0.45);
+      box-shadow: 0 18px 36px rgba(0, 103, 184, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 103, 184, 0.18);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: #0067b8;
+      box-shadow: 0 0 0 3px rgba(0, 160, 250, 0.18);
+    }
+
+    .btn-corporate {
+      background: linear-gradient(135deg, #0067b8 0%, #00a0fa 100%);
+      box-shadow: 0 8px 18px rgba(0, 103, 184, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-corporate:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-corp {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 103, 184, 0.25);
+      color: #005aa3;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline-corp:hover {
+      background: #eff6ff;
+      border-color: #0067b8;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#00a0fa]/20 selection:text-[#005aa3]">
+  <!-- Ambient Corporate Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Top Corporate Navbar -->
+    <header class="glass-panel mb-8 flex flex-col gap-4 rounded-3xl px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Logo Rasmi SHAHRUL STUDIOS dari Google Drive -->
+        <img
+          src="https://drive.google.com/thumbnail?id=15VyR1gv7Pg7JHbFsFKTFVW7D8eGviXA4&sz=w800"
+          alt="SHAHRUL STUDIOS 003864189-W"
+          class="h-14 w-auto max-w-[260px] object-contain sm:h-16 sm:max-w-[300px]"
+          onerror="this.onerror=null;this.src='https://placehold.co/280x80/f4f8fc/0067b8?text=SHAHRUL+STUDIOS';"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="dataSourceBadge" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700 ring-1 ring-emerald-200">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          Menyambung ke Google Sheets...
+        </span>
+        <span class="inline-flex items-center rounded-full bg-[#eff6ff] px-3 py-1.5 font-semibold text-[#005aa3] ring-1 ring-[#0067b8]/15">
+          Jumlah: <strong id="totalCount" class="ml-1 text-[#0067b8]">0</strong>
+        </span>
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 font-semibold text-white shadow-sm transition hover:bg-[#005aa3]"
+        >
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          Admin
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="mb-8 text-center">
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#0067b8] ring-1 ring-[#0067b8]/15 shadow-sm">
+        <span class="h-2 w-2 rounded-full bg-[#00a0fa]"></span>
+        Portal Rasmi Padan Nama &amp; Klaim Nametag
+      </div>
+      <h1 class="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        Jumpa nama anda? <span class="bg-gradient-to-r from-[#0067b8] to-[#00a0fa] bg-clip-text text-transparent">Mohon klaim RM3</span> sahaja.
+      </h1>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Semak gambar sebenar keadaan fizikal nametag sebelum membuat permohonan. Jika anda sudah membeli sebelum ini tetapi belum menerima, pilih <strong class="text-[#005aa3]">Klaim Resit</strong> dengan bukti bayaran.
+      </p>
+    </section>
+
+    <!-- Dropdown Tutorial & Panduan Klaim -->
+    <section class="glass-panel mb-6 overflow-hidden rounded-3xl">
+      <button
+        id="tutorialToggleBtn"
+        type="button"
+        aria-expanded="false"
+        class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-white/60"
+      >
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#0067b8]/10 text-[#0067b8]">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-bold text-slate-900">Belum tahu cara klaim? Klik untuk lihat Tutorial &amp; Panduan</p>
+            <p class="text-xs text-slate-500">Ikut langkah ringkas ini supaya tidak tersalah hantar resit atau bayaran.</p>
+          </div>
+        </div>
+        <svg id="tutorialChevron" class="h-5 w-5 shrink-0 text-[#0067b8] transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="tutorialContent" class="hidden border-t border-slate-200/70 bg-white/50 px-5 py-5">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- Kategori 1: Pembeli Baharu (RM3) -->
+          <div class="rounded-2xl border border-[#0067b8]/20 bg-white/90 p-4 shadow-sm">
+            <div class="mb-2.5 flex items-center gap-2">
+              <span class="rounded-full bg-[#0067b8] px-2.5 py-0.5 text-[11px] font-bold text-white">1</span>
+              <h3 class="text-sm font-bold text-[#005aa3]">Pembeli Baharu (Bayar RM3)</h3>
+            </div>
+            <ol class="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600">
+              <li>Cari nama &amp; tekan <strong>Lihat Gambar</strong> untuk semak keadaan nametag.</li>
+              <li>Tekan <strong>Mohon RM3</strong> untuk paparkan <strong>QR Pembayaran</strong>.</li>
+              <li>Buat bayaran <strong>RM3</strong> &amp; simpan <em>screenshot</em> resit.</li>
+              <li>Tutup borang tersebut, kemudian tekan <strong>Klaim Resit</strong> pada nametag yang sama.</li>
+              <li>Isi Nama, WhatsApp &amp; <strong>muat naik resit RM3</strong>, lalu tekan <strong>Hantar</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Kategori 2: Pemilik Asal (Sudah Beli) -->
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-sm">
+            <div class="mb-2.5 flex items-center gap-2">
+              <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">2</span>
+              <h3 class="text-sm font-bold text-emerald-800">Pemilik Asal (Sudah Beli Dulu)</h3>
+            </div>
+            <ol class="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600">
+              <li>Cari nama nametag anda pada kotak carian.</li>
+              <li><strong>Skip pembayaran</strong> — anda <strong>tidak perlu</strong> bayar RM3 lagi.</li>
+              <li>Terus tekan butang <strong>Klaim Resit</strong> pada nametag anda.</li>
+              <li>Isi Nama, WhatsApp &amp; <strong>muat naik resit pembelian lama</strong>.</li>
+              <li>Tekan <strong>Hantar Permohonan</strong>. Admin akan semak &amp; hubungi di WhatsApp.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="mt-3 text-center text-[11px] text-slate-500">
+          * Pastikan gambar resit jelas (JPG/PNG/WEBP). Semua permohonan akan disemak oleh admin sebelum serahan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="glass-panel mb-8 rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center">
+        <div class="relative flex-1">
+          <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#0067b8]/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari nama nametag (contoh: Ahmad, Siti, Aiman)..."
+            class="glass-input w-full rounded-2xl py-3 pl-11 pr-4 text-sm text-slate-900 placeholder-slate-400"
+          />
+        </div>
+
+        <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+          <button data-filter="Semua" class="filter-btn whitespace-nowrap rounded-2xl bg-[#0067b8] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition">
+            Semua
+          </button>
+          <button data-filter="Magnet" class="filter-btn whitespace-nowrap rounded-2xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-blue-50 hover:text-[#0067b8]">
+            Magnet
+          </button>
+          <button data-filter="Pin" class="filter-btn whitespace-nowrap rounded-2xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-blue-50 hover:text-[#0067b8]">
+            Pin
+          </button>
+          <button data-filter="Tersedia" class="filter-btn whitespace-nowrap rounded-2xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-blue-50 hover:text-[#0067b8]">
+            Tersedia
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="glass-panel hidden rounded-3xl p-12 text-center">
+      <p class="text-base font-bold text-slate-800">Tiada nametag dijumpai</p>
+      <p class="mt-1 text-sm text-slate-500">Cuba ejaan nama yang lain atau tekan penapis <strong>Semua</strong>.</p>
+    </div>
+
+    <!-- Cards Grid -->
+    <main id="nametagGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></main>
+
+    <!-- Footer -->
+    <footer class="mt-12 border-t border-slate-200/80 pt-6 text-center text-xs text-slate-500">
+      <p class="font-semibold text-[#0067b8]">SHAHRUL STUDIOS (003864189-W)</p>
+      <p class="mt-1">Sistem Padan Nama &amp; Klaim Nametag • Simpanan automatik Google Sheets &amp; Drive</p>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal: Lihat Gambar Nametag -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 p-4 backdrop-blur-sm">
+    <div class="glass-panel relative w-full max-w-2xl rounded-3xl bg-white p-4 sm:p-6">
+      <div class="mb-3 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="imgModalTitle" class="text-lg font-bold text-slate-900">Nama Nametag</h3>
+          <p id="imgModalSub" class="text-xs text-slate-500">Semak keadaan fizikal sebelum mohon klaim</p>
+        </div>
+        <button id="closeImageModal" class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-slate-700 transition hover:bg-slate-200" aria-label="Tutup">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200">
+        <img id="imgModalSrc" src="" alt="Gambar Nametag" class="max-h-[65vh] w-full object-contain" />
+      </div>
+      <p id="imgModalNote" class="mt-3 text-sm text-slate-600"></p>
+    </div>
+  </div>
+
+  <!-- Action Modal: Mohon Klaim RM3 / Klaim Resit -->
+  <div id="actionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 p-4 backdrop-blur-sm">
+    <div class="glass-panel relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-5 sm:p-6">
+      <div class="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <span id="formBadge" class="inline-block rounded-full bg-[#eff6ff] px-3 py-1 text-xs font-semibold text-[#0067b8] ring-1 ring-[#0067b8]/20">
+            Mohon Klaim RM3
+          </span>
+          <h3 id="formTitle" class="mt-2 text-xl font-bold text-slate-900">Nama Nametag</h3>
+          <p id="formSubtitle" class="mt-0.5 text-xs text-slate-500">Sila lengkapkan maklumat untuk semakan admin.</p>
+        </div>
+        <button id="closeActionModal" class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-slate-700 transition hover:bg-slate-200" aria-label="Tutup">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="claimForm" class="space-y-4">
+        <input type="hidden" id="fieldNametagId" />
+        <input type="hidden" id="fieldNamaNametag" />
+        <input type="hidden" id="fieldJenisPermohonan" />
+
+        <!-- Peringatan ringkas dalam borang -->
+        <div id="formTutorialTip" class="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-800">
+          <strong>Peringatan:</strong> Belum pasti langkahnya? Tutup borang ini &amp; buka menu <strong>Tutorial &amp; Panduan</strong> di bahagian atas.
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-slate-700">Nama Penuh Anda</label>
+          <input id="fieldNamaPemohon" type="text" required placeholder="Contoh: Ahmad Ali bin Abu" class="glass-input w-full rounded-2xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400" />
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-slate-700">No. WhatsApp</label>
+          <input id="fieldWhatsapp" type="tel" required placeholder="Contoh: 0123456789" class="glass-input w-full rounded-2xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400" />
+        </div>
+
+        <!-- Upload Resit (dipaparkan hanya untuk Klaim Resit) -->
+        <div id="receiptUploadWrap" class="hidden">
+          <label class="mb-1.5 block text-xs font-semibold text-slate-700">Muat Naik Bukti Resit Sebelum Ini</label>
+          <input id="fieldResitFile" type="file" accept="image/*" class="glass-input w-full rounded-2xl px-3 py-2.5 text-xs text-slate-700 file:mr-3 file:rounded-xl file:border-0 file:bg-[#0067b8] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#005aa3]" />
+          <p class="mt-1 text-[11px] text-slate-500">Hanya fail gambar (JPG, PNG, WEBP). Resit akan disemak oleh admin sebelum nametag diserahkan.</p>
+        </div>
+
+        <!-- QR Pembayaran Brandkit (dipaparkan hanya untuk Mohon RM3) -->
+        <div id="paymentQrWrap" class="rounded-2xl border border-[#0067b8]/20 bg-[#eff6ff]/70 p-4 text-center">
+          <p class="text-xs font-bold text-[#005aa3]">Imbas QR untuk Pembayaran (RM3)</p>
+          <p class="mt-0.5 text-[11px] text-slate-600">SHAHRUL STUDIOS • 003864189-W</p>
+          <div class="mx-auto mt-3 flex max-w-[200px] items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-sm ring-1 ring-slate-200">
+            <img
+              id="paymentQrImg"
+              src="https://drive.google.com/thumbnail?id=195hjumG9fPhwkS3EvWsbH58gAAzxW3vl&sz=w600"
+              alt="QR Pembayaran Shahrul Studios"
+              class="h-auto w-full rounded-xl object-contain"
+              onerror="handleImgError(this, 'https://drive.google.com/file/d/195hjumG9fPhwkS3EvWsbH58gAAzxW3vl/view?usp=sharing', 'https://placehold.co/300x300/eff6ff/005aa3?text=QR+PEMBAYARAN', 600)"
+            />
+          </div>
+          <p class="mt-2 text-[11px] text-slate-500">Selepas hantar permohonan, sila simpan resit untuk pengesahan WhatsApp.</p>
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-slate-700">Catatan (Opsyenal)</label>
+          <textarea id="fieldCatatan" rows="2" placeholder="Contoh: Nama sama dengan saya / tarikh beli sebelum ini..." class="glass-input w-full rounded-2xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400"></textarea>
+        </div>
+
+        <button id="submitBtn" type="submit" class="btn-corporate w-full rounded-2xl py-3 text-sm font-semibold text-white">
+          Hantar Permohonan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Modal: Log Masuk & Pengesahan Pesanan -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4 backdrop-blur-sm">
+    <div class="glass-panel relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white p-5 sm:p-6">
+      <div class="mb-4 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-3">
+        <div>
+          <span class="inline-block rounded-full bg-slate-900 px-3 py-0.5 text-[11px] font-semibold text-white">
+            Panel Pengurusan Admin
+          </span>
+          <h3 class="mt-1.5 text-lg font-bold text-slate-900">Semakan &amp; Pengesahan Pesanan Nametag</h3>
+        </div>
+        <button id="closeAdminModal" class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-slate-700 transition hover:bg-slate-200" aria-label="Tutup">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Skrin 1: Log Masuk PIN Admin -->
+      <form id="adminLoginForm" class="mx-auto my-6 w-full max-w-sm space-y-4 text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0067b8]/10 text-[#0067b8]">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-base font-bold text-slate-900">Masukkan Kata Laluan Admin</h4>
+          <p class="mt-1 text-xs text-slate-500">Sila masukkan kata laluan untuk melihat dan mengesahkan pesanan.</p>
+        </div>
+        <input
+          id="adminPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="10"
+          required
+          placeholder="••••"
+          class="glass-input w-full rounded-2xl px-4 py-3 text-center text-lg font-bold tracking-[0.35em] text-slate-900"
+        />
+        <button type="submit" class="btn-corporate w-full rounded-2xl py-3 text-sm font-semibold text-white">
+          Buka Panel Admin
+        </button>
+      </form>
+
+      <!-- Skrin 2: Senarai Pesanan -->
+      <div id="adminDashboardWrap" class="hidden flex-1 flex-col overflow-hidden">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs text-slate-600">
+            Jumlah Permohonan: <strong id="adminOrderCount" class="text-[#0067b8]">0</strong>
+          </p>
+          <div class="flex items-center gap-2">
+            <button id="refreshAdminBtn" type="button" class="btn-outline-corp rounded-xl px-3 py-1.5 text-xs font-semibold">
+              Muat Semula
+            </button>
+            <button id="logoutAdminBtn" type="button" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200">
+              Log Keluar
+            </button>
+          </div>
+        </div>
+
+        <div id="adminOrdersList" class="flex-1 space-y-3 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="rounded-2xl bg-[#005aa3] px-5 py-3 text-sm font-semibold text-white shadow-xl">
+      <span id="toastText">Berjaya!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================
+     * WEB APP URL GOOGLE APPS SCRIPT ANDA
+     * ============================================================
+     */
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMIJWIfIwPfz0nJbCIy2MIHVuZKT-wsB56l7-pjs3XsQzc8zKPTXEPv-dusrczcj1d/exec';
+
+    /**
+     * ============================================================
+     * BRANDKIT: QR PEMBAYARAN RASMI SHAHRUL STUDIOS
+     * ============================================================
+     */
+    const BRANDKIT_QR_ID = '195hjumG9fPhwkS3EvWsbH58gAAzxW3vl';
+    const BRANDKIT_QR_URL = `https://drive.google.com/thumbnail?id=${BRANDKIT_QR_ID}&sz=w600`;
+
+    /**
+     * Tukar apa-apa format pautan Google Drive kepada URL gambar terus (thumbnail)
+     * supaya imej boleh dipaparkan terus pada tag <img> tanpa sekatan.
+     */
+    function normalizeDriveImageUrl(url, size = 1000) {
+      if (!url) return '';
+      const raw = String(url).trim();
+      // Sudah dalam format thumbnail
+      if (raw.includes('drive.google.com/thumbnail')) return raw;
+
+      // Format: https://drive.google.com/file/d/FILE_ID/view...
+      const matchFile = raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (matchFile && matchFile[1]) {
+        return `https://drive.google.com/thumbnail?id=${matchFile[1]}&sz=w${size}`;
+      }
+
+      // Format: https://drive.google.com/open?id=FILE_ID atau ?id=FILE_ID
+      const matchId = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (matchId && matchId[1]) {
+        return `https://drive.google.com/thumbnail?id=${matchId[1]}&sz=w${size}`;
+      }
+
+      return raw;
+    }
+
+    let allItems = [];
+    let activeFilter = 'Semua';
+
+    const gridEl = document.getElementById('nametagGrid');
+    const emptyStateEl = document.getElementById('emptyState');
+    const totalCountEl = document.getElementById('totalCount');
+    const searchInput = document.getElementById('searchInput');
+    const badgeEl = document.getElementById('dataSourceBadge');
+
+    /**
+     * Ekstrak File ID daripada sebarang format pautan Google Drive
+     */
+    function extractDriveId(url) {
+      if (!url) return null;
+      const str = String(url).trim();
+      const matchFile = str.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+      if (matchFile) return matchFile[1];
+      const matchId = str.match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
+      if (matchId) return matchId[1];
+      return null;
+    }
+
+    /**
+     * Bina pautan imej Google Drive yang laju & optimum mengikut saiz paparan
+     * - Kad grid: sz=w500 (ringan & pantas)
+     * - Modal zoom: sz=w1000 (tajam & jelas)
+     */
+    function getFastDriveUrl(url, size = 500) {
+      const id = extractDriveId(url);
+      if (id) {
+        return `https://drive.google.com/thumbnail?id=${id}&sz=w${size}`;
+      }
+      return url || '';
+    }
+
+    /**
+     * Fallback automatik jika Google Drive sekat permintaan pertama
+     * Cuba pelayan CDN alternatif lh3.googleusercontent.com sebelum guna placeholder
+     */
+    window.handleImgError = function (imgEl, originalUrl, fallbackUrl, size = 500) {
+      const attempt = Number(imgEl.dataset.retry || 0);
+      const id = extractDriveId(originalUrl);
+
+      if (attempt === 0 && id) {
+        imgEl.dataset.retry = '1';
+        imgEl.src = `https://lh3.googleusercontent.com/d/${id}=w${size}`;
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.src = fallbackUrl;
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    async function loadNametags() {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const json = await res.json();
+
+        if (json.ok && Array.isArray(json.items)) {
+          allItems = json.items;
+          badgeEl.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Data Langsung Aktif';
+          badgeEl.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700 ring-1 ring-emerald-200';
+        } else {
+          throw new Error(json.error || 'Format data tidak sah');
+        }
+      } catch (err) {
+        console.error(err);
+        badgeEl.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Gagal Memuat Data';
+        badgeEl.className = 'inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 font-semibold text-amber-700 ring-1 ring-amber-200';
+        showToast('Tidak dapat menyambung ke Google Sheets buat masa ini.');
+        allItems = [];
+      }
+      renderCards();
+    }
+
+    function renderCards() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = allItems.filter(item => {
+        const matchSearch =
+          String(item.nama || '').toLowerCase().includes(query) ||
+          String(item.id || '').toLowerCase().includes(query);
+
+        const matchFilter =
+          activeFilter === 'Semua' ||
+          String(item.jenis || '').toLowerCase() === activeFilter.toLowerCase() ||
+          String(item.status || '').toLowerCase() === activeFilter.toLowerCase();
+
+        return matchSearch && matchFilter;
+      });
+
+      totalCountEl.textContent = filtered.length;
+      gridEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      filtered.forEach((item, index) => {
+        const fallbackImg = `https://placehold.co/800x480/eff6ff/005aa3?text=${encodeURIComponent(item.nama || 'NAMETAG')}`;
+        const rawUrl = item.image_url || '';
+        const imgSrcFast = rawUrl ? getFastDriveUrl(rawUrl, 500) : fallbackImg;
+        const imgSrcHd = rawUrl ? getFastDriveUrl(rawUrl, 1000) : fallbackImg;
+        const isAvailable = String(item.status || 'Tersedia').toLowerCase() === 'tersedia';
+        const price = item.harga !== undefined && item.harga !== '' ? item.harga : 3;
+        const isAboveFold = index < 6;
+
+        const card = document.createElement('article');
+        card.className = 'glass-card flex flex-col rounded-3xl p-4';
+        card.innerHTML = `
+          <!-- Gambar Nametag (klik untuk zum) -->
+          <button type="button" class="view-img-btn group relative mb-4 block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100 text-left ring-1 ring-slate-200/80">
+            <img
+              src="${imgSrcFast}"
+              alt="${item.nama}"
+              decoding="async"
+              ${isAboveFold ? 'fetchpriority="high"' : 'loading="lazy"'}
+              onerror="handleImgError(this, '${rawUrl.replace(/'/g, "\\'")}', '${fallbackImg.replace(/'/g, "\\'")}', 500)"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#005aa3] shadow-sm backdrop-blur-md ring-1 ring-slate-200">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              Lihat Gambar
+            </span>
+          </button>
+
+          <!-- Maklumat -->
+          <div class="mb-4 flex-1">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                isAvailable
+                  ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+                  : 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
+              }">
+                ${item.status || 'Tersedia'}
+              </span>
+              <span class="text-xs font-semibold text-[#0067b8]">${item.jenis || 'Nametag'} • RM${price}</span>
+            </div>
+
+            <h3 class="text-lg font-bold tracking-tight text-slate-900">${item.nama}</h3>
+            <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">${item.catatan || 'Klik Lihat Gambar untuk semak keadaan fizikal nametag.'}</p>
+          </div>
+
+          <!-- Tindakan -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" class="btn-corporate claim-rm3-btn rounded-2xl px-3 py-2.5 text-xs font-semibold text-white">
+              Mohon RM${price}
+            </button>
+            <button type="button" class="btn-outline-corp claim-resit-btn rounded-2xl px-3 py-2.5 text-xs font-semibold">
+              Klaim Resit
+            </button>
+          </div>
+        `;
+
+        card.querySelector('.view-img-btn').addEventListener('click', () => {
+          document.getElementById('imgModalTitle').textContent = item.nama;
+          document.getElementById('imgModalSub').textContent = `${item.id || ''} • ${item.jenis || 'Nametag'} • RM${price}`;
+          const modalImg = document.getElementById('imgModalSrc');
+          modalImg.dataset.retry = '0';
+          modalImg.onerror = () => handleImgError(modalImg, rawUrl, fallbackImg, 1000);
+          modalImg.src = imgSrcHd;
+          document.getElementById('imgModalNote').textContent = item.catatan || '';
+          openModal('imageModal');
+        });
+
+        card.querySelector('.claim-rm3-btn').addEventListener('click', () => openActionModal(item, 'Mohon RM3'));
+        card.querySelector('.claim-resit-btn').addEventListener('click', () => openActionModal(item, 'Klaim Resit'));
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openActionModal(item, mode) {
+      const isReceipt = mode === 'Klaim Resit';
+      document.getElementById('fieldNametagId').value = item.id || '';
+      document.getElementById('fieldNamaNametag').value = item.nama || '';
+      document.getElementById('fieldJenisPermohonan').value = mode;
+      document.getElementById('formTitle').textContent = item.nama;
+      document.getElementById('formBadge').textContent = isReceipt ? 'Tuntutan Pemilik Asal (Resit)' : 'Mohon Klaim (RM3)';
+      document.getElementById('formSubtitle').textContent = isReceipt
+        ? 'Muat naik resit bayaran sebelum ini untuk pengesahan admin.'
+        : 'Admin akan semak jika tiada tuntutan resit sebelum mengesahkan serahan.';
+
+      const receiptWrap = document.getElementById('receiptUploadWrap');
+      const paymentQrWrap = document.getElementById('paymentQrWrap');
+      const fileInput = document.getElementById('fieldResitFile');
+      if (isReceipt) {
+        receiptWrap.classList.remove('hidden');
+        paymentQrWrap.classList.add('hidden');
+        fileInput.required = true;
+      } else {
+        receiptWrap.classList.add('hidden');
+        paymentQrWrap.classList.remove('hidden');
+        fileInput.required = false;
+        fileInput.value = '';
+      }
+
+      openModal('actionModal');
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('claimForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Menghantar...';
+
+      try {
+        const payload = {
+          nametagId: document.getElementById('fieldNametagId').value,
+          namaNametag: document.getElementById('fieldNamaNametag').value,
+          jenisPermohonan: document.getElementById('fieldJenisPermohonan').value,
+          namaPemohon: document.getElementById('fieldNamaPemohon').value,
+          whatsapp: document.getElementById('fieldWhatsapp').value,
+          catatan: document.getElementById('fieldCatatan').value
+        };
+
+        const fileInput = document.getElementById('fieldResitFile');
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          payload.resitName = file.name;
+          payload.resitType = file.type;
+          payload.resitBase64 = await fileToBase64(file);
+        }
+
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Ralat menghantar permohonan.');
+
+        showToast('Permohonan berjaya dihantar! Admin akan hubungi anda.');
+        e.target.reset();
+        closeModal('actionModal');
+        loadNametags();
+      } catch (err) {
+        console.error(err);
+        showToast('Maaf, berlaku ralat semasa menghantar.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Hantar Permohonan';
+      }
+    });
+
+    searchInput.addEventListener('input', renderCards);
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn whitespace-nowrap rounded-2xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-blue-50 hover:text-[#0067b8]';
+        });
+        btn.className = 'filter-btn whitespace-nowrap rounded-2xl bg-[#0067b8] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition';
+        renderCards();
+      });
+    });
+
+    document.getElementById('closeImageModal').addEventListener('click', () => closeModal('imageModal'));
+    document.getElementById('closeActionModal').addEventListener('click', () => closeModal('actionModal'));
+    document.getElementById('imageModal').addEventListener('click', (e) => {
+      if (e.target.id === 'imageModal') closeModal('imageModal');
+    });
+    document.getElementById('actionModal').addEventListener('click', (e) => {
+      if (e.target.id === 'actionModal') closeModal('actionModal');
+    });
+
+    // Toggle Dropdown Tutorial
+    const tutorialToggleBtn = document.getElementById('tutorialToggleBtn');
+    const tutorialContent = document.getElementById('tutorialContent');
+    const tutorialChevron = document.getElementById('tutorialChevron');
+    tutorialToggleBtn.addEventListener('click', () => {
+      const isHidden = tutorialContent.classList.contains('hidden');
+      tutorialContent.classList.toggle('hidden');
+      tutorialChevron.classList.toggle('rotate-180');
+      tutorialToggleBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    /**
+     * ============================================================
+     * FUNGSI PANEL ADMIN (PASSWORD: 0611)
+     * ============================================================
+     */
+    const LOCAL_ADMIN_PIN = '0611';
+    let verifiedAdminPin = '';
+
+    const openAdminBtn = document.getElementById('openAdminBtn');
+    const closeAdminModal = document.getElementById('closeAdminModal');
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const adminPinInput = document.getElementById('adminPinInput');
+    const adminDashboardWrap = document.getElementById('adminDashboardWrap');
+    const adminOrdersList = document.getElementById('adminOrdersList');
+    const adminOrderCount = document.getElementById('adminOrderCount');
+
+    openAdminBtn.addEventListener('click', () => {
+      openModal('adminModal');
+      if (verifiedAdminPin) {
+        adminLoginForm.classList.add('hidden');
+        adminDashboardWrap.classList.remove('hidden');
+        adminDashboardWrap.classList.add('flex');
+        fetchAdminOrders();
+      } else {
+        adminLoginForm.classList.remove('hidden');
+        adminDashboardWrap.classList.add('hidden');
+        adminDashboardWrap.classList.remove('flex');
+        adminPinInput.value = '';
+        setTimeout(() => adminPinInput.focus(), 100);
+      }
+    });
+
+    closeAdminModal.addEventListener('click', () => closeModal('adminModal'));
+    document.getElementById('adminModal').addEventListener('click', (e) => {
+      if (e.target.id === 'adminModal') closeModal('adminModal');
+    });
+
+    adminLoginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = adminPinInput.value.trim();
+      if (entered !== LOCAL_ADMIN_PIN) {
+        showToast('Kata laluan salah! Sila cuba lagi.');
+        adminPinInput.value = '';
+        adminPinInput.focus();
+        return;
+      }
+      verifiedAdminPin = entered;
+      adminLoginForm.classList.add('hidden');
+      adminDashboardWrap.classList.remove('hidden');
+      adminDashboardWrap.classList.add('flex');
+      fetchAdminOrders();
+    });
+
+    document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+      verifiedAdminPin = '';
+      adminDashboardWrap.classList.add('hidden');
+      adminDashboardWrap.classList.remove('flex');
+      adminLoginForm.classList.remove('hidden');
+      adminPinInput.value = '';
+    });
+
+    document.getElementById('refreshAdminBtn').addEventListener('click', fetchAdminOrders);
+
+    async function fetchAdminOrders() {
+      adminOrdersList.innerHTML = '<div class="rounded-2xl bg-slate-50 p-8 text-center text-xs text-slate-500">Memuatkan senarai pesanan...</div>';
+      try {
+        const url = `${APPS_SCRIPT_URL}?action=admin_orders&pin=${encodeURIComponent(verifiedAdminPin)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal memuatkan pesanan.');
+
+        renderAdminOrders(json.orders || []);
+      } catch (err) {
+        console.error(err);
+        adminOrdersList.innerHTML = `<div class="rounded-2xl bg-rose-50 p-6 text-center text-xs font-semibold text-rose-700">${err.message}</div>`;
+      }
+    }
+
+    function renderAdminOrders(orders) {
+      adminOrderCount.textContent = orders.length;
+      if (orders.length === 0) {
+        adminOrdersList.innerHTML = '<div class="rounded-2xl bg-slate-50 p-8 text-center text-xs text-slate-500">Belum ada sebarang permohonan atau pesanan direkodkan.</div>';
+        return;
+      }
+
+      adminOrdersList.innerHTML = '';
+      orders.forEach((order) => {
+        const status = order.statusSemakan || 'Menunggu Semakan';
+        const isApproved = status === 'Disahkan';
+        const isRejected = status === 'Ditolak';
+
+        let badgeClass = 'bg-amber-50 text-amber-700 ring-1 ring-amber-200';
+        if (isApproved) badgeClass = 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200';
+        if (isRejected) badgeClass = 'bg-rose-50 text-rose-700 ring-1 ring-rose-200';
+
+        // Format nombor WhatsApp Malaysia (01x -> 601x)
+        const cleanPhone = String(order.whatsapp || '').replace(/\D/g, '');
+        const waPhone = cleanPhone.startsWith('0') ? '6' + cleanPhone : cleanPhone;
+        const waText = encodeURIComponent(`Salam ${order.namaPemohon}, permohonan nametag *${order.namaNametag}* (${order.nametagId}) anda di SHAHRUL STUDIOS telah *${status}*.`);
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4';
+        card.innerHTML = `
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${badgeClass}">${status}</span>
+                <span class="rounded-full bg-[#0067b8]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0067b8]">${order.jenisPermohonan}</span>
+                <span class="text-[11px] text-slate-400">${order.timestamp ? new Date(order.timestamp).toLocaleString('ms-MY') : ''}</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">${order.namaNametag} <span class="font-normal text-slate-500">(${order.nametagId})</span></h4>
+              <p class="text-xs text-slate-700">Pemohon: <strong>${order.namaPemohon}</strong> • WhatsApp: <strong>${order.whatsapp}</strong></p>
+              ${order.catatan ? `<p class="text-xs text-slate-500">Catatan: ${order.catatan}</p>` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${
+                order.resitUrl
+                  ? `<a href="${order.resitUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-[#0067b8] ring-1 ring-[#0067b8]/25 hover:bg-blue-50">
+                      Lihat Resit
+                    </a>`
+                  : `<span class="rounded-xl bg-slate-200/70 px-3 py-2 text-[11px] text-slate-500">Tiada Resit</span>`
+              }
+              ${
+                waPhone
+                  ? `<a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+                      WhatsApp
+                    </a>`
+                  : ''
+              }
+              <button type="button" class="approve-btn rounded-xl bg-[#0067b8] px-3 py-2 text-xs font-semibold text-white hover:bg-[#005aa3] disabled:opacity-50" ${isApproved ? 'disabled' : ''}>
+                Sahkan
+              </button>
+              <button type="button" class="reject-btn rounded-xl bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50" ${isRejected ? 'disabled' : ''}>
+                Tolak
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.approve-btn').addEventListener('click', () => updateOrderStatus(order, 'Disahkan'));
+        card.querySelector('.reject-btn').addEventListener('click', () => updateOrderStatus(order, 'Ditolak'));
+
+        adminOrdersList.appendChild(card);
+      });
+    }
+
+    async function updateOrderStatus(order, statusSemakan) {
+      try {
+        showToast('Mengemas kini status pesanan...');
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'admin_verify',
+            pin: verifiedAdminPin,
+            rowIndex: order.rowIndex,
+            nametagId: order.nametagId,
+            statusSemakan: statusSemakan
+          })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal mengemas kini.');
+
+        showToast(`Pesanan ${order.namaNametag} telah ${statusSemakan}!`);
+        fetchAdminOrders();
+        loadNametags();
+      } catch (err) {
+        console.error(err);
+        showToast('Ralat: ' + err.message);
+      }
+    }
+
+    loadNametags();
+  </script>
+</body>
+</html>
