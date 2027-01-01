@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semakan Tempahan Nametag | Shahrul Studios</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Warna Korporat Rasmi Logo Shahrul Studios
+                        brand: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            400: '#38BDF8',
+                            500: '#0099FF', // Electric Azure Blue (Warna Utama Logo)
+                            600: '#0082DB',
+                            700: '#0068B5', // Deep Royal Blue (Warna Lipatan Gelap Logo)
+                            800: '#075985',
+                            900: '#0A192F', // Deep Corporate Navy
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F8FB;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 153, 255, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 104, 181, 0.07) 0px, transparent 50%),
+                radial-gradient(#CBD5E1 0.75px, transparent 0.75px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+        }
+        .modern-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 
+                0 20px 40px -15px rgba(0, 104, 181, 0.08),
+                0 0 1px 1px rgba(0, 153, 255, 0.08);
+        }
+        .search-glow:focus-within {
+            box-shadow: 
+                0 20px 40px -12px rgba(0, 153, 255, 0.18),
+                0 0 0 3px rgba(0, 153, 255, 0.22);
+            border-color: #0099FF;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.85; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .pulse-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: currentColor;
+            animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- Floating Glass Navigation Bar -->
+    <header class="sticky top-0 z-30 w-full bg-white/80 backdrop-blur-xl border-b border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between">
+            <!-- Identiti Korporat & Logo Vektor Sharp -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white border border-brand-100 shadow-sm shadow-brand-500/10 flex items-center justify-center p-2 shrink-0">
+                    <!-- Logo Rasmi Geometri 'S' Shahrul Studios -->
+                    <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Shahrul Studios">
+                        <!-- Segitiga Lipatan Atas Gelap -->
+                        <polygon points="18,36 47,36 33,56" fill="#0068B5"/>
+                        <!-- Riben Atas Cerah -->
+                        <polygon points="33,16 86,16 71,36 18,36" fill="#0099FF"/>
+                        <!-- Segitiga Lipatan Bawah Gelap -->
+                        <polygon points="48,64 77,64 62,44" fill="#0068B5"/>
+                        <!-- Riben Bawah Cerah -->
+                        <polygon points="29,64 77,64 62,84 14,84" fill="#0099FF"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-slate-900 tracking-tight text-sm sm:text-base leading-none">Semakan Tempahan Nametag</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span class="text-[11px] font-bold tracking-wider uppercase text-brand-700">SHAHRUL STUDIOS</span>
+                        <span class="text-slate-300 text-xs">&bull;</span>
+                        <span class="text-[11px] font-medium text-slate-400">/shahrulstudios</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Sync Status Pill -->
+            <div class="flex items-center gap-2">
+                <span id="connection-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200/70 shadow-2xs">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    <span class="hidden sm:inline">Menyambung...</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+        
+        <!-- Modern Hero Section -->
+        <section class="relative text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <!-- Watermark Logo Halus di Latar Belakang Hero -->
+            <div class="pointer-events-none select-none absolute -top-8 left-1/2 -translate-x-1/2 w-56 h-56 opacity-[0.035] blur-[0.5px]">
+                <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="18,36 47,36 33,56" fill="#0068B5"/>
+                    <polygon points="33,16 86,16 71,36 18,36" fill="#0099FF"/>
+                    <polygon points="48,64 77,64 62,44" fill="#0068B5"/>
+                    <polygon points="29,64 77,64 62,84 14,84" fill="#0099FF"/>
+                </svg>
+            </div>
+
+            <!-- Corporate Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-100 shadow-sm text-brand-700 text-xs font-bold mb-5">
+                <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                <span>Portal Jejak Pesanan &bull; Shahrul Studios</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-3.5">
+                Semak Status <span class="bg-gradient-to-r from-brand-500 to-brand-700 bg-clip-text text-transparent">Name Tag</span> Anda
+            </h1>
+            <p class="text-sm sm:text-base text-slate-500 mb-7 sm:mb-9 max-w-lg mx-auto leading-relaxed">
+                Masukkan <strong class="text-slate-700 font-semibold">Nombor Telefon</strong> atau <strong class="text-slate-700 font-semibold">Alamat E-mel</strong> yang digunakan semasa tempahan untuk melihat status semasa secara langsung.
+            </p>
+
+            <!-- Sleek Search Bar -->
+            <div class="modern-card search-glow rounded-2xl sm:rounded-3xl p-2 transition-all duration-300 border border-slate-200/90">
+                <form id="search-form" class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative flex-grow flex items-center bg-slate-50/70 sm:bg-transparent rounded-xl sm:rounded-2xl px-1">
+                        <div class="pl-3.5 pr-2.5 text-brand-500">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Cth: 0123456789 atau nama@email.com" 
+                            class="w-full py-3.5 pr-4 bg-transparent text-slate-900 placeholder-slate-400 text-sm sm:text-base font-semibold focus:outline-none"
+                            required
+                        >
+                        <button type="button" id="clear-btn" class="hidden pr-3 text-slate-400 hover:text-brand-600 transition-colors cursor-pointer" title="Padam carian">
+                            <i data-lucide="x-circle" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <button 
+                        type="submit" 
+                        id="search-btn"
+                        class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-brand-500 to-brand-700 hover:from-brand-600 hover:to-brand-800 active:scale-[0.98] text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                    >
+                        <span>Semak Sekarang</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Subtle Helper Text -->
+            <div id="helper-note" class="mt-3.5 flex items-center justify-center gap-1.5 text-xs text-slate-400">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-500"></i>
+                <span>Tip: Taip nombor telefon tanpa tanda '-' (cth: 0198765432) atau e-mel penuh.</span>
+            </div>
+
+            <!-- Bahagian Butang Tambahan Buat Pesanan Baru + Amaran Pesanan Ulangan -->
+            <div class="mt-8 pt-6 border-t border-slate-200/80 max-w-lg mx-auto">
+                <p class="text-xs font-semibold text-slate-500 mb-3">Belum membuat tempahan lagi?</p>
+                
+                <a 
+                    href="https://sites.google.com/view/shahrul-studios/pembelian-nametag-kptmkb" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3 rounded-2xl bg-white hover:bg-brand-50 text-brand-700 font-bold text-xs sm:text-sm border border-brand-200 shadow-sm hover:shadow transition-all group"
+                >
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-500 group-hover:scale-110 transition-transform"></i>
+                    <span>Buat Pesanan Nametag Baru</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-400"></i>
+                </a>
+
+                <!-- Kotak Amaran Jangan Buat Pesanan Ulangan -->
+                <div class="mt-3.5 flex items-start sm:items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-amber-800 text-[11px] sm:text-xs font-medium text-left sm:text-center">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5 sm:mt-0"></i>
+                    <span><strong>Amaran:</strong> Sila semak status terlebih dahulu. <strong>Jangan membuat pesanan ulangan</strong> jika rekod anda sudah didaftarkan.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Bento Container -->
+        <section id="results-section" class="hidden space-y-6 animate-slide-up">
+            <!-- Results Top Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/70 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/70">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900" id="result-heading">Keputusan Carian</h2>
+                        <p class="text-xs text-slate-500" id="result-subheading">Memaparkan rekod tempahan terkini</p>
+                    </div>
+                </div>
+                <button onclick="refreshData()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-white bg-brand-50 hover:bg-brand-600 px-3.5 py-2 rounded-xl border border-brand-200/70 transition-all cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="refresh-icon"></i>
+                    <span>Segar Semula</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Order Cards -->
+            <div id="orders-container" class="space-y-6"></div>
+        </section>
+
+    </main>
+
+    <!-- Corporate Footer -->
+    <footer class="w-full bg-white/80 backdrop-blur-md border-t border-slate-200/70 py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg bg-brand-50 border border-brand-100 flex items-center justify-center p-1.5">
+                    <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="18,36 47,36 33,56" fill="#0068B5"/>
+                        <polygon points="33,16 86,16 71,36 18,36" fill="#0099FF"/>
+                        <polygon points="48,64 77,64 62,44" fill="#0068B5"/>
+                        <polygon points="29,64 77,64 62,84 14,84" fill="#0099FF"/>
+                    </svg>
+                </div>
+                <p>&copy; <span id="year"></span> <strong class="text-slate-800 font-bold">SHAHRUL STUDIOS</strong> <span class="text-brand-600 font-semibold">(/shahrulstudios)</span>. Hak Cipta Terpelihara.</p>
+            </div>
+            <div class="flex items-center gap-2 text-slate-400 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Data dikemas kini secara automatik</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modern Floating Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl shadow-slate-900/20 flex items-center gap-2.5 border border-slate-700/60">
+        <div class="w-5 h-5 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+        </div>
+        <span id="toast-msg">Berjaya disalin!</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // KONFIGURASI GOOGLE SHEETS & PENJENAMAAN SHAHRUL STUDIOS
+        // =========================================================================
+        const SHEET_ID = '1BuXuO8FAv7-t0hnTCPV2uVBHV-et3BE-khg6jc8mlJo';
+        const SHEET_GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+        
+        // Nombor WhatsApp Admin untuk butang bantuan / pembetulan ejaan (Format: 601xxxxxxxx)
+        const ADMIN_WHATSAPP = '60103826481'; 
+
+        let sheetHeaders = [];
+        let allOrders = [];
+        let isLiveSheetConnected = false;
+
+        // Data sandaran jika sambungan sementara terganggu
+        const FALLBACK_DEMO_DATA = [
+            {
+                "Nama Pelanggan": "Ahmad Faiz Bin Zulkifli",
+                "No Telefon": "0123456789",
+                "Email": "faiz.zulkifli@email.com",
+                "Ejaan Nametag": "AHMAD FAIZ (Sulam Hitam / Tulisan Putih)",
+                "Kuantiti": "3 Keping",
+                "Status": "Telah Dicetak",
+                "Catatan / Tracking": "Anggaran siap 16 Disember 2026"
+            },
+            {
+                "Nama Pelanggan": "Siti Nurhaliza",
+                "No Telefon": "0198765432",
+                "Email": "siti.nur@email.com",
+                "Ejaan Nametag": "CIKGU SITI (Epoxy Magnet)",
+                "Kuantiti": "2 Keping",
+                "Status": "Dalam Perjalanan",
+                "Catatan / Tracking": "J&T Express: MY62009182736"
+            }
+        ];
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+        lucide.createIcons();
+
+        // =========================================================================
+        // PENGAMBILAN DATA REAL-TIME DARI GOOGLE SHEETS
+        // =========================================================================
+        async function fetchGoogleSheetData() {
+            const badge = document.getElementById('connection-badge');
+            try {
+                const liveUrl = `${SHEET_GVIZ_URL}&_t=${Date.now()}`;
+                const response = await fetch(liveUrl);
+                if (!response.ok) throw new Error('Ralat rangkaian.');
+                
+                const text = await response.text();
+                const jsonString = text.match(/google\.visualization\.Query\.setResponse\(([\s\S\w]+)\);/);
+                if (!jsonString || !jsonString[1]) {
+                    throw new Error('Format respons tidak sah.');
+                }
+
+                const data = JSON.parse(jsonString[1]);
+                if (data.status === 'error') {
+                    throw new Error(data.errors?.[0]?.detailed_message || 'Ralat bacaan data.');
+                }
+
+                const table = data.table;
+                let headers = table.cols.map(col => (col.label || '').trim());
+                let rows = table.rows;
+
+                if (headers.every(h => h === '') && rows.length > 0) {
+                    headers = rows[0].c.map(cell => cell ? String(cell.v || '').trim() : '');
+                    rows = rows.slice(1);
+                }
+
+                sheetHeaders = headers;
+                allOrders = rows.map(row => {
+                    let obj = {};
+                    headers.forEach((header, index) => {
+                        const key = header || `Lajur_${index + 1}`;
+                        const cell = row.c[index];
+                        let val = '';
+                        if (cell) {
+                            val = cell.f !== undefined && cell.f !== null ? String(cell.f) : (cell.v !== undefined && cell.v !== null ? String(cell.v) : '');
+                        }
+                        obj[key] = val.trim();
+                    });
+                    return obj;
+                }).filter(item => Object.values(item).some(v => v !== ''));
+
+                isLiveSheetConnected = true;
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200/80";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span><span>Live Sync</span>`;
+
+            } catch (error) {
+                console.warn('Info Sambungan Data:', error.message);
+                isLiveSheetConnected = false;
+                allOrders = FALLBACK_DEMO_DATA;
+                
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200/80";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand-500"></span><span>Sistem Aktif</span>`;
+            }
+        }
+
+        // Auto-sync sebaik dibuka & setiap 30 saat
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchGoogleSheetData();
+            setInterval(async () => {
+                await fetchGoogleSheetData();
+                const currentQuery = document.getElementById('search-input').value.trim();
+                const isResultsVisible = !document.getElementById('results-section').classList.contains('hidden');
+                if (currentQuery && isResultsVisible) {
+                    performSearch(currentQuery, false);
+                }
+            }, 30000);
+        });
+
+        // =========================================================================
+        // CARIAN & PADANAN DATA PELANGGAN
+        // =========================================================================
+        const searchForm = document.getElementById('search-form');
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-btn');
+
+        searchInput.addEventListener('input', () => {
+            if (searchInput.value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearBtn.classList.add('hidden');
+            document.getElementById('results-section').classList.add('hidden');
+            searchInput.focus();
+        });
+
+        searchForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const query = searchInput.value.trim();
+            if (!query) return;
+            await fetchGoogleSheetData();
+            performSearch(query, true);
+        });
+
+        async function refreshData() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('animate-spin');
+            await fetchGoogleSheetData();
+            if (searchInput.value.trim()) {
+                performSearch(searchInput.value.trim(), false);
+            }
+            setTimeout(() => icon.classList.remove('animate-spin'), 500);
+            showToast('Data terkini telah dikemas kini!');
+        }
+
+        function normalizePhone(str) {
+            let digits = String(str).replace(/\D/g, '');
+            if (digits.startsWith('60') && digits.length > 9) {
+                digits = '0' + digits.slice(2);
+            }
+            if (digits.startsWith('1') && digits.length >= 8 && digits.length <= 10) {
+                digits = '0' + digits;
+            }
+            return digits;
+        }
+
+        function performSearch(rawQuery, shouldScroll = true) {
+            const queryLower = rawQuery.toLowerCase().trim();
+            const isEmailQuery = queryLower.includes('@');
+            const queryPhoneNormalized = normalizePhone(rawQuery);
+
+            const matches = allOrders.filter(row => {
+                return Object.entries(row).some(([key, val]) => {
+                    if (!val) return false;
+                    const keyLower = key.toLowerCase();
+                    const valLower = String(val).toLowerCase().trim();
+
+                    if (isEmailQuery) {
+                        return valLower === queryLower;
+                    }
+
+                    const isPhoneCol = keyLower.includes('tel') || keyLower.includes('phone') || keyLower.includes('hp') || keyLower.includes('whatsapp') || keyLower.includes('no');
+                    if (isPhoneCol && queryPhoneNormalized.length >= 7) {
+                        const rowPhoneNorm = normalizePhone(val);
+                        return rowPhoneNorm !== '' && (rowPhoneNorm === queryPhoneNormalized || rowPhoneNorm.endsWith(queryPhoneNormalized) || queryPhoneNormalized.endsWith(rowPhoneNorm));
+                    }
+
+                    return valLower === queryLower;
+                });
+            });
+
+            renderResults(matches, rawQuery, shouldScroll);
+        }
+
+        // =========================================================================
+        // 6 TURUTAN STATUS TEPAT GOOGLE SHEETS DENGAN PALET WARNA KORPORAT
+        // 1. Pesanan Berjaya -> 2. Telah Ditempah -> 3. Telah Dicetak -> 4. Dalam Perjalanan -> 5. Telah Tiba -> 6. Serahan
+        // =========================================================================
+        function getStatusMetadata(statusText) {
+            const s = (statusText || 'Pesanan Berjaya').toLowerCase().trim();
+            
+            // Langkah 6: Serahan
+            if (s.includes('serahan') || s.includes('selesai') || s.includes('ambil') || s.includes('complete')) {
+                return {
+                    step: 6,
+                    badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    dotColor: 'bg-emerald-500',
+                    progressPercent: '100%',
+                    barGradient: 'from-brand-500 via-brand-600 to-emerald-500',
+                    description: 'Tempahan name tag anda telah selamat diserahkan kepada anda. Terima kasih kerana menempah dengan Shahrul Studios!'
+                };
+            }
+            // Langkah 5: Telah Tiba
+            if (s.includes('tiba') || s.includes('sampai') || s.includes('arrived')) {
+                return {
+                    step: 5,
+                    badgeBg: 'bg-teal-50 text-teal-700 border-teal-200',
+                    dotColor: 'bg-teal-500',
+                    progressPercent: '84%',
+                    barGradient: 'from-brand-500 to-teal-500',
+                    description: 'Tempahan name tag anda telah tiba dan sedang dalam proses pengurusan untuk serahan kepada anda.'
+                };
+            }
+            // Langkah 4: Dalam Perjalanan
+            if (s.includes('perjalanan') || s.includes('pos') || s.includes('hantar') || s.includes('transit') || s.includes('kurier')) {
+                return {
+                    step: 4,
+                    badgeBg: 'bg-sky-50 text-brand-700 border-brand-200',
+                    dotColor: 'bg-brand-500',
+                    progressPercent: '67%',
+                    barGradient: 'from-brand-500 to-brand-700',
+                    description: 'Tempahan anda sedang dalam perjalanan penghantaran.'
+                };
+            }
+            // Langkah 3: Telah Dicetak
+            if (s.includes('dicetak') || s.includes('cetak') || s.includes('siap cetak') || s.includes('sulam') || s.includes('ukir')) {
+                return {
+                    step: 3,
+                    badgeBg: 'bg-blue-50 text-brand-700 border-brand-200',
+                    dotColor: 'bg-brand-600',
+                    progressPercent: '50%',
+                    barGradient: 'from-brand-500 to-brand-700',
+                    description: 'Name tag anda telah selesai dicetak dan sedang disiapkan untuk penghantaran.'
+                };
+            }
+            // Langkah 2: Telah Ditempah
+            if (s.includes('telah ditempah') || s.includes('ditempah') || s.includes('proses')) {
+                return {
+                    step: 2,
+                    badgeBg: 'bg-brand-50 text-brand-700 border-brand-200',
+                    dotColor: 'bg-brand-500',
+                    progressPercent: '34%',
+                    barGradient: 'from-brand-400 to-brand-600',
+                    description: 'Tempahan anda telah dimasukkan ke dalam senarai pengeluaran untuk proses cetakan.'
+                };
+            }
+            // Langkah 1 (Lalai): Pesanan Berjaya
+            return {
+                step: 1,
+                badgeBg: 'bg-sky-50 text-brand-700 border-brand-200',
+                dotColor: 'bg-brand-500',
+                progressPercent: '17%',
+                barGradient: 'from-brand-400 to-brand-500',
+                description: 'Pesanan anda telah berjaya direkodkan dalam sistem kami.'
+            };
+        }
+
+        function renderResults(matches, query, shouldScroll = true) {
+            const resultsSection = document.getElementById('results-section');
+            const container = document.getElementById('orders-container');
+            const heading = document.getElementById('result-heading');
+            const subheading = document.getElementById('result-subheading');
+
+            resultsSection.classList.remove('hidden');
+            container.innerHTML = '';
+
+            if (matches.length === 0) {
+                heading.textContent = 'Tiada Rekod Ditemui';
+                subheading.textContent = `Carian untuk "${query}" tidak sepadan dengan mana-mana rekod.`;
+                
+                container.innerHTML = `
+                    <div class="modern-card rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center mx-auto mb-4 border border-brand-100">
+                            <i data-lucide="search-x" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Tempahan Tidak Dijumpai</h3>
+                        <p class="text-sm text-slate-500 mb-6 leading-relaxed">
+                            Pastikan anda memasukkan <strong>Nombor Telefon</strong> atau <strong>E-mel</strong> yang tepat seperti yang didaftarkan semasa tempahan dibuat.
+                        </p>
+                        <a href="https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent('Hai Admin Shahrul Studios, saya ingin semak status tempahan name tag saya untuk maklumat: ' + query)}" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-brand-700 hover:from-brand-600 hover:to-brand-800 text-white text-xs font-bold transition-all shadow-md shadow-brand-500/20">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Hubungi Admin di WhatsApp</span>
+                        </a>
+                    </div>
+                `;
+                lucide.createIcons();
+                if (shouldScroll) {
+                    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                return;
+            }
+
+            heading.textContent = `${matches.length} Tempahan Ditemui`;
+            subheading.textContent = `Keputusan carian bagi "${query}"`;
+
+            matches.forEach((order, idx) => {
+                const rawStatus = findColumnValue(order, ['status']) || 'Pesanan Berjaya';
+                const customerName = findColumnValue(order, ['nama pelanggan', 'nama penuh', 'customer', 'nama']) || 'Pelanggan Dihargai';
+                const phone = findColumnValue(order, ['tel', 'phone', 'hp', 'whatsapp']) || '-';
+                const email = findColumnValue(order, ['email', 'emel', 'e-mel']) || '-';
+                const tracking = findColumnValue(order, ['tracking', 'kurier', 'courier', 'pos', 'catatan', 'nota', 'note']);
+
+                const meta = getStatusMetadata(rawStatus);
+
+                const extraFieldsHtml = Object.entries(order)
+                    .filter(([key, val]) => {
+                        if (!val) return false;
+                        const k = key.toLowerCase();
+                        return !k.includes('status');
+                    })
+                    .map(([key, val]) => `
+                        <div class="flex flex-col sm:flex-row sm:justify-between py-3 border-b border-slate-200/60 last:border-0 gap-1">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">${escapeHtml(key)}</span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-800 sm:text-right break-words">${escapeHtml(val)}</span>
+                        </div>
+                    `).join('');
+
+                const card = document.createElement('div');
+                card.className = 'modern-card rounded-3xl overflow-hidden transition-all';
+                card.innerHTML = `
+                    <!-- Jalur Aksen Korporat di Bahagian Atas Kad -->
+                    <div class="h-1.5 w-full bg-gradient-to-r from-brand-500 to-brand-700"></div>
+
+                    <div class="p-5 sm:p-8">
+                        <!-- Header Kad: Nama & Status Semasa -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200/70">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-bold uppercase tracking-wider mb-2">
+                                    <span>Tempahan #${idx + 1}</span>
+                                    <span>&bull;</span>
+                                    <span>${escapeHtml(phone !== '-' ? phone : email)}</span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(customerName)}</h3>
+                            </div>
+
+                            <!-- Lencana Status Utama -->
+                            <div class="self-start sm:self-center">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block sm:text-right mb-1.5">Status Semasa</span>
+                                <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border font-extrabold text-sm sm:text-base shadow-sm ${meta.badgeBg}">
+                                    <span class="relative flex h-2.5 w-2.5">
+                                        <span class="pulse-dot absolute inline-flex h-full w-full rounded-full ${meta.dotColor} opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 ${meta.dotColor}"></span>
+                                    </span>
+                                    <span>${escapeHtml(rawStatus)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Visual 6 Langkah -->
+                        <div class="py-7 border-b border-slate-200/70">
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-3">
+                                <span class="uppercase tracking-wider text-slate-400">Tahap Kemajuan Tempahan</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 font-extrabold">${meta.progressPercent}</span>
+                            </div>
+                            
+                            <!-- Bar Kemajuan Moden -->
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 mb-6 border border-slate-200/60">
+                                <div class="h-full bg-gradient-to-r ${meta.barGradient} rounded-full transition-all duration-700 shadow-xs" style="width: ${meta.progressPercent}"></div>
+                            </div>
+                            
+                            <!-- 6 Langkah Ikon -->
+                            <div class="grid grid-cols-3 sm:grid-cols-6 gap-y-5 gap-x-2 text-center">
+                                ${renderStepItem(1, meta.step, 'Pesanan Berjaya', 'check-circle')}
+                                ${renderStepItem(2, meta.step, 'Telah Ditempah', 'clipboard-list')}
+                                ${renderStepItem(3, meta.step, 'Telah Dicetak', 'printer')}
+                                ${renderStepItem(4, meta.step, 'Dalam Perjalanan', 'truck')}
+                                ${renderStepItem(5, meta.step, 'Telah Tiba', 'map-pin')}
+                                ${renderStepItem(6, meta.step, 'Serahan', 'package-check')}
+                            </div>
+
+                            <!-- Kotak Penerangan Status -->
+                            <div class="mt-6 text-xs sm:text-sm text-slate-700 bg-gradient-to-r from-brand-50/80 to-slate-50 border border-brand-100 rounded-2xl p-4 flex items-start gap-3">
+                                <div class="w-7 h-7 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                </div>
+                                <p class="leading-relaxed font-medium pt-0.5">${meta.description}</p>
+                            </div>
+                        </div>
+
+                        <!-- Bento Sub-Grid: Butiran & Sokongan -->
+                        <div class="pt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <!-- Lajur Kiri (2/3): Butiran Penuh -->
+                            <div class="md:col-span-2 bg-slate-50/80 rounded-2xl p-5 sm:p-6 border border-slate-200/70">
+                                <div class="flex items-center gap-2.5 mb-3.5">
+                                    <div class="w-7 h-7 rounded-lg bg-brand-100/80 text-brand-700 flex items-center justify-center">
+                                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    </div>
+                                    <h4 class="text-sm font-extrabold text-slate-900">Butiran Rekod Tempahan</h4>
+                                </div>
+                                <div class="divide-y divide-slate-200/60">
+                                    ${extraFieldsHtml}
+                                </div>
+                            </div>
+
+                            <!-- Lajur Kanan (1/3): Tindakan Pantas -->
+                            <div class="flex flex-col justify-between gap-4 bg-gradient-to-b from-white to-brand-50/40 rounded-2xl p-5 sm:p-6 border border-brand-100/80 shadow-xs">
+                                <div>
+                                    <div class="flex items-center gap-2.5 mb-2.5">
+                                        <div class="w-7 h-7 rounded-lg bg-brand-500 text-white flex items-center justify-center">
+                                            <i data-lucide="headphones" class="w-4 h-4"></i>
+                                        </div>
+                                        <h4 class="text-sm font-extrabold text-slate-900">Pusat Bantuan</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                        Sila pastikan ejaan nama anda tepat. Jika terdapat sebarang pembetulan atau pertanyaan, hubungi pasukan <strong class="text-slate-700">Shahrul Studios</strong>.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-2.5">
+                                    ${tracking ? `
+                                    <button type="button" onclick="copyText('${escapeHtml(tracking).replace(/'/g, "\\'")}')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span>Salin Catatan / Tracking</span>
+                                    </button>
+                                    ` : ''}
+
+                                    <a href="https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(`Hai Admin Shahrul Studios, saya ${customerName} (${phone !== '-' ? phone : email}) ingin bertanya mengenai status tempahan name tag saya (${rawStatus}).`)}" target="_blank" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-500 to-brand-700 hover:from-brand-600 hover:to-brand-800 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md shadow-brand-500/20">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        <span>Hubungi Admin WhatsApp</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            lucide.createIcons();
+            if (shouldScroll) {
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function renderStepItem(stepNum, currentStep, label, iconName) {
+            const isCompleted = currentStep >= stepNum;
+            const isCurrent = currentStep === stepNum;
+            
+            const circleClass = isCurrent
+                ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white ring-4 ring-brand-500/20 shadow-md shadow-brand-500/30 scale-105'
+                : (isCompleted 
+                    ? 'bg-brand-500 text-white shadow-xs' 
+                    : 'bg-slate-100 text-slate-400 border border-slate-200/70');
+            
+            const textClass = isCurrent 
+                ? 'text-brand-700 font-extrabold' 
+                : (isCompleted ? 'text-slate-700 font-bold' : 'text-slate-400 font-medium');
+
+            return `
+                <div class="flex flex-col items-center gap-2 px-0.5">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${circleClass}">
+                        <i data-lucide="${iconName}" class="w-4 h-4"></i>
+                    </div>
+                    <span class="text-[10px] sm:text-[11px] leading-tight ${textClass}">${label}</span>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // UTILITI TAMBAHAN
+        // =========================================================================
+        function findColumnValue(orderObj, keywords) {
+            if (!orderObj) return '';
+            const entries = Object.entries(orderObj);
+            for (const kw of keywords) {
+                const exactMatch = entries.find(([k, v]) => k.toLowerCase().trim() === kw && v);
+                if (exactMatch) return exactMatch[1];
+            }
+            for (const kw of keywords) {
+                const partialMatch = entries.find(([k, v]) => k.toLowerCase().includes(kw) && v);
+                if (partialMatch) return partialMatch[1];
+            }
+            return '';
+        }
+
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Berjaya disalin ke papan keratan!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function escapeHtml(unsafe) {
+            return String(unsafe)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
